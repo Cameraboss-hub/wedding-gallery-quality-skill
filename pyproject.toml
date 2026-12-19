@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wedding-gallery-toolkit"
+version = "0.1.0"
+description = "Wedding gallery automation and image quality checker for photographers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "John Durojaye (Cameraboss Multimedia)" }]
+dependencies = ["Pillow>=10", "numpy>=1.24"]
+
+[project.optional-dependencies]
+opencv = ["opencv-python>=4.8"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+wedding-gallery = "wedding_gallery_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
